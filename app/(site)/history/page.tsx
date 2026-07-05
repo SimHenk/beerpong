@@ -60,16 +60,16 @@ export default async function HistoryPage({
     <div className="mx-auto max-w-5xl px-4 py-16">
       <h1 className="mb-6 text-3xl font-bold tracking-tight">Arkivet</h1>
 
-      <div className="mb-10 flex flex-wrap gap-2 border-b pb-4">
+      <div className="mb-10 flex flex-wrap gap-2.5 border-b border-border">
         {tournaments.map((t) => (
           <Link
             key={t.id}
             href={`/history?year=${t.year}`}
             className={cn(
-              "rounded-md px-3 py-1.5 text-sm transition-colors",
+              "border-b-2 px-1 py-2.5 text-sm font-bold transition-colors",
               t.id === selected.id
-                ? "bg-primary text-primary-foreground"
-                : "text-muted-foreground hover:bg-accent hover:text-accent-foreground"
+                ? "border-primary text-foreground"
+                : "border-transparent text-muted-foreground hover:text-foreground"
             )}
           >
             {t.year}

@@ -39,6 +39,7 @@
   --color-popover: var(--popover);
   --color-card-foreground: var(--card-foreground);
   --color-card: var(--card);
+  --color-positive: var(--positive);
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
@@ -49,24 +50,32 @@
 }
 
 :root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
+  /* Classic clean sans, per the design brief — was previously an unresolved
+     self-reference (`--font-sans: var(--font-sans)`), which silently fell
+     back to the browser's default serif font everywhere. */
+  --font-sans: -apple-system, "Helvetica Neue", Helvetica, Arial, ui-sans-serif,
+    system-ui, sans-serif;
+
+  /* Beerpong brand — deep green / orange / cream (see Claude Design handoff) */
+  --background: #f4f1e9;
+  --foreground: #17321f;
+  --card: #ffffff;
+  --card-foreground: #17321f;
+  --popover: #ffffff;
+  --popover-foreground: #17321f;
+  --primary: #e2793c;
+  --primary-foreground: #ffffff;
+  --secondary: #17321f;
+  --secondary-foreground: #ffffff;
+  --muted: #efece4;
+  --muted-foreground: #8a8470;
+  --accent: #fff8f3;
+  --accent-foreground: #17321f;
+  --destructive: #b0432a;
+  --border: #e4e1d8;
+  --input: #e4e1d8;
+  --ring: #e2793c;
+  --positive: #2f7a44;
   --chart-1: oklch(0.87 0 0);
   --chart-2: oklch(0.556 0 0);
   --chart-3: oklch(0.439 0 0);
@@ -84,24 +93,26 @@
 }
 
 .dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
+  /* Same brand hues, darkened — "faithful secondary" per design brief */
+  --background: #10241a;
+  --foreground: #eef2ec;
+  --card: #16301f;
+  --card-foreground: #eef2ec;
+  --popover: #16301f;
+  --popover-foreground: #eef2ec;
+  --primary: #e2793c;
+  --primary-foreground: #17321f;
+  --secondary: #0c1c13;
+  --secondary-foreground: #eef2ec;
+  --muted: #1e3a28;
+  --muted-foreground: #a9c3ae;
+  --accent: #2a2019;
+  --accent-foreground: #f4f1e9;
+  --destructive: #e0604a;
+  --border: rgba(255, 255, 255, 0.12);
+  --input: rgba(255, 255, 255, 0.15);
+  --ring: #e2793c;
+  --positive: #4caf6a;
   --chart-1: oklch(0.87 0 0);
   --chart-2: oklch(0.556 0 0);
   --chart-3: oklch(0.439 0 0);

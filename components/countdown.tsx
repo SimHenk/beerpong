@@ -24,7 +24,11 @@ export function Countdown({ target }: { target: string }) {
   }, [target]);
 
   if (!timeLeft) {
-    return <p className="text-xl font-semibold">Det är dags! 🏓</p>;
+    return (
+      <p className="text-xl font-semibold text-secondary-foreground">
+        Det är dags! 🏓
+      </p>
+    );
   }
 
   const units = [
@@ -35,15 +39,18 @@ export function Countdown({ target }: { target: string }) {
   ];
 
   return (
-    <div className="flex gap-4 sm:gap-6">
+    <div className="flex gap-3.5">
       {units.map((u) => (
-        <div key={u.label} className="flex flex-col items-center">
-          <span className="text-3xl font-bold tabular-nums sm:text-5xl">
+        <div
+          key={u.label}
+          className="min-w-[74px] rounded-lg border border-white/12 bg-black/20 px-4 py-3 text-center"
+        >
+          <div className="text-[28px] font-extrabold tabular-nums text-primary">
             {String(u.value).padStart(2, "0")}
-          </span>
-          <span className="text-xs uppercase tracking-wide text-muted-foreground">
+          </div>
+          <div className="mt-0.5 text-[10px] font-bold tracking-[1.5px] text-secondary-foreground/70 uppercase">
             {u.label}
-          </span>
+          </div>
         </div>
       ))}
     </div>
