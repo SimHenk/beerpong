@@ -1,4 +1,5 @@
 import type { Database } from "@/lib/supabase/types";
+import { cn } from "@/lib/utils";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import {
   Table,
@@ -48,12 +49,22 @@ export function GroupStandings({
             <CardContent>
               <Table>
                 <TableHeader>
-                  <TableRow>
-                    <TableHead>Lag</TableHead>
-                    <TableHead className="text-right">S</TableHead>
-                    <TableHead className="text-right">V</TableHead>
-                    <TableHead className="text-right">F</TableHead>
-                    <TableHead className="text-right">+/-</TableHead>
+                  <TableRow className="bg-secondary hover:bg-secondary">
+                    <TableHead className="text-secondary-foreground/80">
+                      Lag
+                    </TableHead>
+                    <TableHead className="text-right text-secondary-foreground/80">
+                      S
+                    </TableHead>
+                    <TableHead className="text-right text-secondary-foreground/80">
+                      V
+                    </TableHead>
+                    <TableHead className="text-right text-secondary-foreground/80">
+                      F
+                    </TableHead>
+                    <TableHead className="text-right text-secondary-foreground/80">
+                      +/-
+                    </TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
@@ -62,14 +73,25 @@ export function GroupStandings({
                       <TableCell className="font-medium">
                         {teamName(gm.team_id)}
                       </TableCell>
-                      <TableCell className="text-right">
+                      <TableCell className="text-right tabular-nums">
                         {gm.wins + gm.losses}
                       </TableCell>
-                      <TableCell className="text-right">{gm.wins}</TableCell>
-                      <TableCell className="text-right">
+                      <TableCell className="text-right tabular-nums">
+                        {gm.wins}
+                      </TableCell>
+                      <TableCell className="text-right tabular-nums">
                         {gm.losses}
                       </TableCell>
-                      <TableCell className="text-right">
+                      <TableCell
+                        className={cn(
+                          "text-right tabular-nums font-medium",
+                          gm.cup_differential > 0
+                            ? "text-positive"
+                            : gm.cup_differential < 0
+                              ? "text-destructive"
+                              : ""
+                        )}
+                      >
                         {gm.cup_differential > 0 ? "+" : ""}
                         {gm.cup_differential}
                       </TableCell>

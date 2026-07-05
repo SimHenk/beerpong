@@ -1,34 +1,50 @@
+"use client";
+
 import Link from "next/link";
-import { Trophy } from "lucide-react";
+import { usePathname } from "next/navigation";
+import { cn } from "@/lib/utils";
 
 const links = [
-  { href: "/tournament", label: "Live" },
-  { href: "/history", label: "Historik" },
-  { href: "/stats", label: "Topplistan" },
   { href: "/rules", label: "Regler" },
-  { href: "/upload", label: "Ladda upp bilder" },
+  { href: "/tournament", label: "Live" },
+  { href: "/history", label: "Arkiv" },
+  { href: "/stats", label: "Statistik" },
 ];
 
 export function SiteNav() {
+  const pathname = usePathname();
+
   return (
-    <header className="border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 sticky top-0 z-40">
-      <nav className="mx-auto flex max-w-5xl items-center gap-1 overflow-x-auto px-4 py-3">
+    <header className="sticky top-0 z-40 bg-secondary">
+      <nav className="mx-auto flex h-16 max-w-5xl items-center justify-between px-4">
         <Link
           href="/"
-          className="mr-2 flex shrink-0 items-center gap-1.5 font-semibold"
+          className="text-[17px] font-extrabold tracking-wide text-secondary-foreground"
         >
-          <Trophy className="size-5" />
-          <span>Beer Pong</span>
+          BEERPONG
         </Link>
-        {links.map((link) => (
+        <div className="flex items-center gap-6">
+          {links.map((link) => (
+            <Link
+              key={link.href}
+              href={link.href}
+              className={cn(
+                "text-[13px] font-bold tracking-wide transition-colors",
+                pathname === link.href
+                  ? "text-secondary-foreground"
+                  : "text-secondary-foreground/70 hover:text-secondary-foreground"
+              )}
+            >
+              {link.label.toUpperCase()}
+            </Link>
+          ))}
           <Link
-            key={link.href}
-            href={link.href}
-            className="shrink-0 rounded-md px-3 py-1.5 text-sm text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground"
+            href="/admin/login"
+            className="rounded-md bg-primary px-3.5 py-2 text-xs font-extrabold tracking-wide text-secondary"
           >
-            {link.label}
+            LOGGA IN
           </Link>
-        ))}
+        </div>
       </nav>
     </header>
   );
